@@ -1,0 +1,476 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --pink: #ff6b9d;
+  --rose: #e84393;
+  --purple: #6c5ce7;
+  --deep: #1a0a2e;
+  --gold: #fdcb6e;
+  --cream: #ffeef8;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: none;
+  font-family: "Noto Sans KR", system-ui, sans-serif;
+  background: linear-gradient(165deg, #1a0a2e, #2d1b4e 40%, #4a1942, #1a0a2e);
+  color: var(--cream);
+}
+
+.hidden {
+  display: none !important;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#ui {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+
+body.is-playing #ui {
+  pointer-events: none;
+}
+
+body.is-playing .screen {
+  pointer-events: none;
+}
+
+#main-header {
+  text-align: center;
+  margin-top: 0.25rem;
+}
+
+body.is-playing #main-header .subtitle,
+body.is-playing #main-header .tag {
+  display: none;
+}
+
+body.is-playing #main-header h1 {
+  font-size: 1rem;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--pink);
+  border: 1px solid var(--pink);
+  padding: 0.15rem 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+h1 {
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  font-weight: 900;
+}
+
+h1 em {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: var(--pink);
+}
+
+.subtitle {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  margin-top: 0.25rem;
+}
+
+#hud {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.stat {
+  text-align: center;
+  min-width: 3.5rem;
+}
+
+.stat .label {
+  display: block;
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.stat strong {
+  font-size: 1.15rem;
+}
+
+.stat .gold {
+  color: var(--gold);
+}
+
+.screen {
+  pointer-events: auto;
+  margin: auto;
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+}
+
+.manga-panel {
+  background: var(--cream);
+  color: var(--deep);
+  padding: 1.1rem 1.25rem;
+  border: 3px solid #1a0a2e;
+  box-shadow: 4px 4px 0 #1a0a2e;
+  margin-bottom: 1.25rem;
+  transform: rotate(-1deg);
+}
+
+.speech {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.speaker {
+  margin-top: 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--rose);
+  text-align: right;
+}
+
+.pick-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin-bottom: 0.5rem;
+}
+
+#char-picker {
+  display: flex;
+  gap: 0.65rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.char-card {
+  width: 7rem;
+  padding: 0.35rem;
+  border: 2px solid rgba(255, 107, 157, 0.35);
+  border-radius: 8px;
+  background: rgba(26, 10, 46, 0.75);
+  color: var(--cream);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.char-card img {
+  width: 100%;
+  height: 5rem;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 4px;
+  display: block;
+}
+
+.char-card span {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.char-card.selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 16px rgba(253, 203, 110, 0.35);
+}
+
+.char-card.selected span {
+  color: var(--gold);
+}
+
+.bl-btn {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.85rem 2rem;
+  min-height: 48px;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, var(--pink), var(--rose));
+  box-shadow: 0 4px 20px rgba(255, 107, 157, 0.45);
+}
+
+.hint {
+  margin-top: 0.85rem;
+  font-size: 0.68rem;
+  opacity: 0.5;
+}
+
+.mobile-hint {
+  display: none;
+}
+
+.final {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.game-over-face {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50%;
+  border: 3px solid var(--rose);
+  margin: 0 auto 1rem;
+  display: block;
+}
+
+#vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 35%, rgba(26, 10, 46, 0.88) 100%);
+}
+
+body.mood-sad #vignette {
+  background: radial-gradient(ellipse at center, transparent 15%, rgba(0, 0, 0, 0.92) 100%);
+}
+
+#flash {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 0.07s;
+}
+
+#flash.on {
+  opacity: 0.3;
+}
+
+#speed-lines {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  background: repeating-conic-gradient(from 0deg, transparent 0deg 2deg, rgba(255, 255, 255, 0.025) 2deg 4deg);
+}
+
+#speed-lines.on {
+  opacity: 1;
+  animation: spin 0.35s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(6deg);
+  }
+}
+
+#petals {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  border-radius: 50% 0 50% 0;
+  opacity: 0.55;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+#mobile-controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 25;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.75rem;
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, rgba(26, 10, 46, 0.95));
+  pointer-events: auto;
+}
+
+.touch-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 107, 157, 0.5);
+  background: rgba(26, 10, 46, 0.9);
+  color: var(--cream);
+  font-size: 1.2rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.touch-btn.swap {
+  color: var(--gold);
+  border-color: var(--gold);
+  font-size: 1rem;
+}
+
+.touch-btn:active {
+  background: rgba(255, 107, 157, 0.35);
+}
+
+#reaction-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  padding: 1rem;
+}
+
+#reaction-overlay.void {
+  background: #000;
+}
+
+#reaction-img {
+  width: min(240px, 75vw);
+  max-height: 40vh;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.5));
+}
+
+#reaction-caption {
+  margin-top: 0.75rem;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 1rem;
+  text-align: center;
+  color: var(--cream);
+  text-shadow: 0 0 12px var(--rose);
+}
+
+#reaction-overlay.angry #reaction-caption {
+  color: #ff7675;
+}
+
+#reaction-overlay.angry #reaction-img {
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-8px);
+  }
+  75% {
+    transform: translateX(8px);
+  }
+}
+
+#combo-popup {
+  position: fixed;
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  z-index: 15;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--gold);
+  text-shadow: 0 0 20px var(--pink);
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#combo-popup.show {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+#bl-text {
+  position: fixed;
+  bottom: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  max-width: 90vw;
+  padding: 0.45rem 0.9rem;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  background: rgba(26, 10, 46, 0.75);
+  border-left: 3px solid var(--pink);
+  pointer-events: none;
+}
+
+body.is-playing #bl-text {
+  bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .desktop-hint {
+    display: none;
+  }
+
+  .mobile-hint {
+    display: block;
+  }
+
+  #hud {
+    gap: 0.5rem;
+  }
+
+  .stat strong {
+    font-size: 1rem;
+  }
+}

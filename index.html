@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Jaekyung's Heart Catch — Jinx BL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="petals"></div>
+  <div id="speed-lines"></div>
+  <div id="vignette"></div>
+  <div id="flash"></div>
+
+  <canvas id="game" aria-label="Game area"></canvas>
+
+  <div id="ui">
+    <header id="main-header">
+      <span class="tag">JINX · BL</span>
+      <h1>Jaekyung's <em>Heart Catch</em></h1>
+      <p class="subtitle">Catch hearts · Avoid X · Don't disappoint him</p>
+    </header>
+
+    <div id="hud" class="screen hidden">
+      <div class="stat"><span class="label">Score</span><strong id="score">0</strong></div>
+      <div class="stat"><span class="label">Combo</span><strong id="combo" class="gold">×1</strong></div>
+      <div class="stat"><span class="label">Lives</span><strong id="lives">❤❤❤</strong></div>
+      <div class="stat"><span class="label">Time</span><strong id="timer">60</strong></div>
+    </div>
+
+    <div id="start-screen" class="screen">
+      <div class="panel manga-panel">
+        <p class="speech">"You think you can handle my pace?"</p>
+        <p class="speaker">- Jaekyung</p>
+      </div>
+      <p class="pick-label">Choose your Jaekyung</p>
+      <div id="char-picker">
+        <button type="button" class="char-card selected" data-char="jaekyung">
+          <img src="assets/jaekyung.png" alt="Canon Jaekyung" />
+          <span>Canon Mode</span>
+        </button>
+        <button type="button" class="char-card" data-char="smurf">
+          <img src="assets/jaekyung-smurf.png" alt="Smurf Jaekyung" />
+          <span>Jinx Cursed</span>
+        </button>
+      </div>
+      <button type="button" id="start-btn" class="bl-btn">Start Game</button>
+      <p class="hint desktop-hint">Arrow keys or A/D to move. Space to swap form. Catch hearts.</p>
+      <p class="hint mobile-hint">Drag to move. Use buttons below. Catch hearts.</p>
+    </div>
+
+    <div id="game-over" class="screen hidden">
+      <img id="game-over-face" src="assets/react-disappointed.png" alt="" class="game-over-face" />
+      <div class="panel manga-panel">
+        <p id="end-quote" class="speech"></p>
+        <p class="speaker">- Jaekyung</p>
+      </div>
+      <p id="final-score" class="final"></p>
+      <button type="button" id="restart-btn" class="bl-btn">Play Again</button>
+    </div>
+  </div>
+
+  <div id="mobile-controls" class="hidden">
+    <button type="button" id="btn-left" class="touch-btn" aria-label="Left">◀</button>
+    <button type="button" id="btn-swap" class="touch-btn swap" aria-label="Swap">✦</button>
+    <button type="button" id="btn-right" class="touch-btn" aria-label="Right">▶</button>
+  </div>
+
+  <div id="reaction-overlay" class="hidden">
+    <img id="reaction-img" src="" alt="" />
+    <p id="reaction-caption"></p>
+  </div>
+
+  <div id="combo-popup" class="hidden"></div>
+  <div id="bl-text" class="hidden"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
